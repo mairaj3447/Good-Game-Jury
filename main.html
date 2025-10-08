@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Good Game Jury</title>
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+    <div class="logo"><img src="logo.png" alt="Logo">Good Game Jury</div>
+    <nav>
+        <ul>
+            <li><a href="#" class="active">Home</a></li>
+            <li class="dropdown">
+                <a href="#" id="discover-btn">Discover <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-content">
+                    <div class="filter-columns">
+                        <div class="filter-column">
+                            <h4>Genres</h4>
+                            <ul>
+                                <li><a href="#">Action</a></li>
+                                <li><a href="#">RPG</a></li>
+                                <li><a href="#">Adventure</a></li>
+                                <li><a href="#">Strategy</a></li>
+                                <li><a href="#">Casual</a></li>
+                                <li><a href="#">Simulation</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <!-- Settings Icon -->
+            <li id="settings-icon">
+                <a href="#" id="settings-btn" title="Settings">
+                    <i class="fas fa-cog"></i>
+                </a>
+            </li>
+            <!-- User Area -->
+            <li id="user-nav-area">
+                <a href="#" id="login-btn">Login</a>
+                <a href="#" id="signup-btn">Signup</a>
+            </li>
+        </ul>
+    </nav>
+</header>
+    <section class="games-slideshow">
+        <div class="slideshow-container">
+            <!-- Slides will be added dynamically by JavaScript -->
+        </div>
+        <div class="slideshow-controls">
+            <button class="slideshow-prev"><i class="fas fa-chevron-left"></i></button>
+            <div class="slideshow-dots"></div>
+            <button class="slideshow-next"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <main>
+        <section class="favorites-section" id="favorites-section" style="display: none;">
+            <h2>Your Favorite Games</h2>
+            <div class="games-container" id="favorites-carousel">
+                <!-- Favorites will be added here dynamically -->
+            </div>
+            <p class="empty-message" id="favorites-empty">You haven't added any favorites yet.</p>
+        </section>
+
+        <section class="game-grid">
+            <h2>Top Games</h2>
+            <div class="games-container" id="top-games">
+                <!-- Filled by JavaScript from JSON -->
+            </div>
+        </section>
+
+        <section class="game-grid">
+            <h2>Most Played</h2>
+            <div class="games-container" id="most-played">
+                <!-- Filled by JavaScript from JSON -->
+            </div>
+        </section>
+
+        <section class="game-grid">
+            <h2>Most Criticized</h2>
+            <div class="games-container" id="most-criticized">
+                <!-- Filled by JavaScript from JSON -->
+            </div>
+        </section>
+        
+        <section class="reviews-section" id="review">
+            <h2>Recent Reviews</h2>
+            <div class="reviews-container" id="reviews">
+                <!-- Filled by JavaScript from JSON -->
+            </div>
+        </section>
+
+        <section class="stats-section" id="community">
+            <h2>Community Statistics</h2>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number" id="total-users">0</div>
+                    <div class="stat-label">Registered Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="total-reviews">0</div>
+                    <div class="stat-label">Total Reviews</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="total-games">0</div>
+                    <div class="stat-label">Total Games</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="recent-games">0</div>
+                    <div class="stat-label">Games Added (30 Days)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="recent-reviews">0</div>
+                    <div class="stat-label">Reviews Added (30 Days)</div>
+                </div>
+            </div>
+        </section>
+    </main>
+<!-- Settings Popup -->
+<div id="settings-popup" class="popup-overlay">
+    <div class="popup-content">
+        <div class="popup-header">
+            <h2>Settings</h2>
+            <button class="close-btn">&times;</button>
+        </div>
+        <div class="popup-body">
+            <div class="settings-section">
+                <h3>Appearance</h3>
+                <div class="theme-toggle">
+                    <label class="toggle-label">
+                        <span>Dark Mode</span>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="global-theme-toggle">
+                            <span class="slider"></span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="settings-section">
+                <h3>Profile</h3>
+                <button id="edit-profile-btn" class="settings-btn">
+                    <i class="fas fa-user-edit"></i> Edit Profile
+                </button>
+                <button id="view-reviews-btn" class="settings-btn">
+                    <i class="fas fa-star"></i> My Reviews
+                </button>
+            </div>
+            
+            <div class="settings-section">
+                <h3>Account</h3>
+                <button id="logout-settings-btn" class="settings-btn logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Enhanced Profile Popup -->
+<div id="profile-popup" class="popup-overlay">
+    <div class="popup-content">
+        <div class="popup-header">
+            <h2>Edit Profile</h2>
+            <button class="close-btn">&times;</button>
+        </div>
+        <div class="popup-body">
+            <form id="profile-form">
+                <div class="form-group">
+                    <label for="profile-name">Display Name</label>
+                    <input type="text" id="profile-name" placeholder="Enter your display name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="profile-email">Email</label>
+                    <input type="email" id="profile-email" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label>Profile Icon</label>
+                    <div class="profile-icon-selection">
+                        <div class="profile-icon-option selected" data-icon="default">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="profile-icon-option" data-icon="gamer">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <div class="profile-icon-option" data-icon="star">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="profile-icon-option" data-icon="trophy">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="toggle-label">
+                        <span>Dark Theme</span>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="theme-toggle">
+                            <span class="slider"></span>
+                        </div>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn-primary">Save Changes</button>
+            </form>
+        </div>
+    </div>
+</div>
+    <!-- Review Popup -->
+    <div class="popup-overlay" id="review-popup">
+        <div class="popup-content">
+            <span class="close-btn">&times;</span>
+            <h1>Write a Review</h1>
+            <form id="review-form">
+                <div class="form-group">
+                    <label>Your Rating</label>
+                    <div class="rating-stars">
+                        <i class="far fa-star" data-rating="1"></i>
+                        <i class="far fa-star" data-rating="2"></i>
+                        <i class="far fa-star" data-rating="3"></i>
+                        <i class="far fa-star" data-rating="4"></i>
+                        <i class="far fa-star" data-rating="5"></i>
+                        <span class="rating-text">0/5</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="review-text">Your Review*</label>
+                    <textarea id="review-text" placeholder="Share your thoughts about this game..." required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Submit Review</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Genre Games Overlay -->
+    <div class="popup-overlay" id="genre-games-overlay">
+        <div class="popup-content genre-games-popup">
+            <span class="close-btn">&times;</span>
+            <h1 id="genre-popup-title">Action Games</h1>
+            <div class="genre-games-grid" id="genre-games-container">
+                <!-- Games will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Popup -->
+    <div class="popup-overlay" id="login-popup">
+        <div class="popup-content">
+            <span class="close-btn">&times;</span>
+            <h1>Log in!</h1>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email*</label>
+                    <input type="email" id="login-email" placeholder="Enter email address" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password*</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Login</button>
+                    <p>Still no account? <a href="#" id="show-register">Register</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Popup -->
+    <div class="popup-overlay" id="register-popup">
+        <div class="popup-content">
+            <span class="close-btn">&times;</span>
+            <h1>Join us!</h1>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-email">Email*</label>
+                    <input type="email" id="register-email" placeholder="Enter email address" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password*</label>
+                    <input type="password" id="register-password" placeholder="Enter your password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm password*</label>
+                    <input type="password" id="confirm-password" placeholder="Enter your password" required>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" id="stay-connected">
+                    <label for="stay-connected">Stay connected</label>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Register</button>
+                    <p>Do you already have an account? <a href="#" id="show-login">Login</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Game Details Popup -->
+    <div class="popup-overlay" id="game-details-popup">
+        <div class="popup-content game-details">
+            <span class="close-btn">&times;</span>
+            <h1 id="game-title">Game Title</h1>
+            <div class="game-info">
+                <span id="game-developer">Developer</span>
+                <span id="game-rating">Rating</span>
+            </div>
+
+            <!-- Tabs + Pencil -->
+            <div class="game-tabs-wrapper">
+                <div class="game-tabs">
+                    <button class="tab-btn active" data-tab="presentation">Presentation</button>
+                    <button class="tab-btn" data-tab="reviews">Review</button>
+                    <button class="tab-btn" data-tab="my-review">My review</button>
+                </div>
+                <!-- One single pencil icon -->
+                <div class="review-icon-btn">
+                    <i class="fas fa-pencil-alt"></i>
+                </div>
+            </div>
+
+            <!-- Tab content areas -->
+            <div class="tab-content" id="tab-presentation">
+                <div class="game-genres" id="game-genres"><!-- Filled by JS --></div>
+                <div class="game-platforms" id="game-platforms"><!-- Filled by JS --></div>
+                <div class="game-description" id="game-description"><!-- Filled by JS --></div>
+                <div class="game-videos">
+                    <h3>Videos</h3>
+                    <div id="game-videos-list"><!-- Filled by JS --></div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-reviews" style="display:none;">
+                <div id="game-reviews-list"><!-- Filled by JS --></div>
+            </div>
+
+            <div class="tab-content" id="tab-my-review" style="display:none;">
+                <div id="game-my-review"><!-- User's review or message goes here --></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Reviews Popup -->
+<div id="my-reviews-popup" class="popup-overlay">
+    <div class="popup-content wide-popup">
+        <div class="popup-header">
+            <h2>My Reviews</h2>
+            <button class="close-btn">&times;</button>
+        </div>
+        <div class="popup-body">
+            <div id="my-reviews-container">
+                <div class="loading">Loading your reviews...</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#https://www.facebook.com/"><i class="fab fa-facebook"></i></a>
+                    <a href="#https://x.com/i/flow/login"><i class="fab fa-x"></i></a>
+                    <a href="#https://www.instagram.com/accounts/login/"><i class="fab fa-instagram"></i></a>
+                    <a href="#https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Use cases</h3>
+                <ul>
+                    <li><a href="#review">Game reviews</a></li>
+                    <li><a href="#">Ratings</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>About us</h3>
+                <ul>
+                    <li><a href="#">Company</a></li>
+                    <li><a href="#community">Community</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Good Game Jury. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="dataManager.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

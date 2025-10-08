@@ -1,0 +1,36 @@
+{
+  "users": [
+    {"id":"u1","name":"Alice Johnson","email":"alice@example.com","password":"alice123","theme":"light","icon":"avatar1","isAdmin":false},
+    {"id":"u2","name":"Bob Smith","email":"bob@example.com","password":"bob123","theme":"dark","icon":"avatar2","isAdmin":false},
+    {"id":"u3","name":"Carol White","email":"carol@example.com","password":"carol123","theme":"light","icon":"avatar3","isAdmin":false},
+    {"id":"u4","name":"David Lee","email":"david@example.com","password":"david123","theme":"dark","icon":"avatar4","isAdmin":false},
+    {"id":"u5","name":"Emma Brown","email":"emma@example.com","password":"emma123","theme":"light","icon":"avatar5","isAdmin":false},
+    {"id":"u6","name":"Frank Green","email":"frank@example.com","password":"frank123","theme":"dark","icon":"avatar6","isAdmin":false},
+    {"id":"u7","name":"Grace Miller","email":"grace@example.com","password":"grace123","theme":"light","icon":"avatar7","isAdmin":false},
+    {"id":"u8","name":"Henry Wilson","email":"henry@example.com","password":"henry123","theme":"dark","icon":"avatar8","isAdmin":false},
+    {"id":"u9","name":"Isabella Taylor","email":"isabella@example.com","password":"isabella123","theme":"light","icon":"avatar9","isAdmin":false},
+    {"id":"admin1","name":"Admin User","email":"admin@example.com","password":"adminpass","theme":"dark","icon":"avatar10","isAdmin":true}
+  ],
+  "reviews": [
+    {"id":"r1","gameId":3498,"user":"alice@example.com","rating":5,"review":"Amazing open-world gameplay!","status":"pending","date":"2025-10-08T10:00:00Z"},
+    {"id":"r2","gameId":4200,"user":"alice@example.com","rating":4,"review":"Challenging puzzles and witty writing.","status":"approved","date":"2025-10-07T12:30:00Z"},
+    {"id":"r3","gameId":3328,"user":"bob@example.com","rating":5,"review":"Incredible RPG experience with rich story.","status":"pending","date":"2025-10-08T11:15:00Z"},
+    {"id":"r4","gameId":5679,"user":"bob@example.com","rating":4,"review":"Skyrim is still one of the best RPGs ever.","status":"approved","date":"2025-10-06T09:45:00Z"},
+    {"id":"r5","gameId":5286,"user":"carol@example.com","rating":4,"review":"Great story and atmosphere.","status":"pending","date":"2025-10-08T13:00:00Z"},
+    {"id":"r6","gameId":13536,"user":"carol@example.com","rating":3,"review":"Fun with friends but gets repetitive.","status":"approved","date":"2025-10-05T15:20:00Z"},
+    {"id":"r7","gameId":58134,"user":"david@example.com","rating":2,"review":"Not worth the hype at launch.","status":"pending","date":"2025-10-08T14:30:00Z"},
+    {"id":"r8","gameId":27586,"user":"david@example.com","rating":5,"review":"Challenging but extremely satisfying!","status":"approved","date":"2025-10-04T10:10:00Z"},
+    {"id":"r9","gameId":802,"user":"emma@example.com","rating":5,"review":"Classic FPS, still amazing.","status":"pending","date":"2025-10-08T15:00:00Z"},
+    {"id":"r10","gameId":11959,"user":"emma@example.com","rating":5,"review":"Relaxing and addictive farming sim.","status":"approved","date":"2025-10-03T08:30:00Z"},
+    {"id":"r11","gameId":3498,"user":"frank@example.com","rating":4,"review":"Enjoyable but story could be better.","status":"pending","date":"2025-10-08T16:20:00Z"},
+    {"id":"r12","gameId":4200,"user":"frank@example.com","rating":5,"review":"One of the best puzzle games ever.","status":"approved","date":"2025-10-02T11:00:00Z"},
+    {"id":"r13","gameId":3328,"user":"grace@example.com","rating":5,"review":"Absolutely loved the world and quests.","status":"pending","date":"2025-10-08T17:45:00Z"},
+    {"id":"r14","gameId":5679,"user":"grace@example.com","rating":4,"review":"Skyrim never gets old.","status":"approved","date":"2025-09-30T13:50:00Z"},
+    {"id":"r15","gameId":5286,"user":"henry@example.com","rating":4,"review":"Beautiful graphics and story.","status":"pending","date":"2025-10-08T18:15:00Z"},
+    {"id":"r16","gameId":13536,"user":"henry@example.com","rating":3,"review":"Fun with friends, okay solo.","status":"approved","date":"2025-09-29T09:10:00Z"},
+    {"id":"r17","gameId":58134,"user":"isabella@example.com","rating":2,"review":"Too many bugs at release.","status":"pending","date":"2025-10-08T19:30:00Z"},
+    {"id":"r18","gameId":27586,"user":"isabella@example.com","rating":5,"review":"Dark Souls III is a masterpiece.","status":"approved","date":"2025-09-28T14:40:00Z"},
+    {"id":"r19","gameId":802,"user":"alice@example.com","rating":5,"review":"Timeless classic, great for replay.","status":"pending","date":"2025-10-08T20:00:00Z"},
+    {"id":"r20","gameId":11959,"user":"bob@example.com","rating":5,"review":"Relaxing and fun, loved every minute.","status":"approved","date":"2025-09-27T12:25:00Z"}
+  ]
+}
