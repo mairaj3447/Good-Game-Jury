@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     
     if (!loggedInUser || userRole !== 'admin') {
         alert('❌ Access denied! Admin privileges required.');
-        window.location.href = 'main.html';
+        window.location.href = 'index.html';
         return;
     }
 
@@ -150,7 +150,7 @@ function logoutUser() {
         
         // Redirect to main site and force reload
         console.log('🔄 Redirecting to main site...');
-        window.location.href = 'main.html';
+        window.location.href = 'index.html';
     }
 }
 
@@ -772,7 +772,8 @@ if (settingsLogoutBtn) {
         if (confirm('Are you sure you want to logout?')) {
             localStorage.removeItem("loggedInUser");
             localStorage.removeItem("userRole");
-            window.location.href = 'main.html';
+            window.location.href = 'index.html';
         }
     });
+
 }
