@@ -1394,19 +1394,53 @@ async function initSlideshow() {
 }
 
 function initDiscoverDropdown() {
-    if (discoverBtn && dropdownContent) {
-        discoverBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            dropdownContent.classList.toggle('active');
-        });
-    }
-
-    // Close dropdown when clicking outside
-    document.addEventListener('click', (e) => {
-        if (!e.target.closest('.dropdown')) {
-            dropdownContent.classList.remove('active');
-        }
+    console.log('🔧 Initializing discover dropdown...');
+    
+    const discoverBtn = document.getElementById('discover-btn');
+    const dropdownContent = document.querySelector('.dropdown-content');
+    
+    console.log('Discover elements found:', {
+        button: !!discoverBtn,
+        dropdown: !!dropdownContent
     });
+
+    if (discoverBtn && dropdownContent) {
+        // Remove any existing event listeners
+        const newDiscoverBtn = discoverBtn.cloneNode(true);
+        discoverBtn.parentNode.replaceChild(newDiscoverBtn, discoverBtn);
+        
+        // Get fresh references
+        const freshDiscoverBtn = document.getElementById('discover-btn');
+        const freshDropdown = document.querySelector('.dropdown-content');
+        
+        // Add click event
+        freshDiscoverBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            console.log('🎯 Discover button clicked!');
+            freshDropdown.classList.toggle('active');
+        });
+        
+        // Close when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.dropdown')) {
+                freshDropdown.classList.remove('active');
+            }
+        });
+        
+        // Handle genre clicks
+        document.querySelectorAll('.filter-column a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const genre = this.textContent.trim();
+                console.log('🎯 Genre selected:', genre);
+                freshDropdown.classList.remove('active');
+                showGenreGames(genre);
+            });
+        });
+        
+        console.log('✅ Dropdown initialized successfully!');
+    }
 }
 
 async function showGenreGames(genre) {
@@ -1727,4 +1761,5 @@ const statsCSS = `
 // Inject the CSS
 const styleSheet = document.createElement('style');
 styleSheet.textContent = statsCSS;
+
 document.head.appendChild(styleSheet);
